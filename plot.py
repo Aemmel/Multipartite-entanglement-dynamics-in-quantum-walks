@@ -418,6 +418,38 @@ fig.savefig("plots/HW-diff_parts.pdf")
 
 plt.show()
 
+# %%
+#=================== Transition time for general coin ===================
+
+fig, ax = plt.subplots(figsize=cm2in(LINEWIDTH_HALF, 6))
+
+data = load_data("QW-general_coin-N=1-P=64-threshhold=0.01")
+
+ax.plot(data[0], data[1], label=r"$n_\lambda$")
+ax.plot([], [])
+ax.plot(data[0], data[2], label=r"$n_\lambda^{\mathrm{est.}}$")
+
+ax.legend(loc="best")
+
+ax.set_xlabel(r"coin parameter $\lambda$")
+ax.set_ylabel(r"transition time $n_\lambda$")
+
+pointAtPiOver4 = data[[0, 1], np.argmin(np.abs(data[0] - np.pi/4))]
+
+xlim = ax.get_xlim()
+ylim = ax.get_ylim()
+
+ax.hlines(pointAtPiOver4[1], 0, pointAtPiOver4[0], colors = 'k', lw = 1, ls = '-')
+ax.vlines(pointAtPiOver4[0], 0, pointAtPiOver4[1], colors = 'k', lw = 1, ls = '-')
+
+ax.set_xlim(xlim)
+ax.set_ylim(ylim)
+
+fig.savefig("plots/QW-general_coin.pdf", bbox_inches="tight")
+
+plt.show()
+
+
 
 # %%
 # =================== GME over N and M ===================
